@@ -1,1 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ziyana's portfolio — MSc Computer Science student interested in Python, AI and machine learning.">
+  <title>Ziyana | Portfolio</title>
+  <style>
+    :root {
+      --lavender: #8b70c9;
+      --lavender-dark: #6f55ad;
+      --lavender-soft: #f0ebfa;
+      --lavender-pale: #faf8ff;
+      --ink: #29243a;
+      --muted: #716c7d;
+      --white: #ffffff;
+      --line: #e9e3f2;
+      --shadow: 0 12px 35px rgba(72, 53, 112, .09);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--lavender-pale);
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1080px, 90%); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255,255,255,.94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+    nav {
+      min-height: 70px; display: flex; align-items: center;
+      justify-content: space-between; gap: 18px;
+    }
+    .logo { font-size: 1.35rem; font-weight: 800; color: var(--lavender-dark); }
+    .nav-links { display: flex; gap: 22px; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); font-size: .92rem; font-weight: 600; }
+    .nav-links a:hover { color: var(--lavender-dark); }
+    .hero { padding: 92px 0 78px; }
+    .hero-grid { display: grid; grid-template-columns: 1.5fr .8fr; gap: 42px; align-items: center; }
+    .eyebrow {
+      display: inline-block; padding: 7px 14px; border-radius: 30px;
+      color: var(--lavender-dark); background: var(--lavender-soft);
+      font-size: .86rem; font-weight: 700; margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.08; letter-spacing: -2px; }
+    h1 span { color: var(--lavender); }
+    .hero p { max-width: 620px; margin: 22px 0 28px; color: var(--muted); font-size: 1.08rem; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 12px 20px; border-radius: 12px;
+      background: var(--lavender); color: white; font-weight: 700;
+      border: 1px solid var(--lavender); transition: .2s;
+    }
+    .btn:hover { background: var(--lavender-dark); transform: translateY(-2px); }
+    .btn.secondary { background: white; color: var(--lavender-dark); }
+    .profile-card {
+      background: white; border: 1px solid var(--line); border-radius: 28px;
+      padding: 30px; text-align: center; box-shadow: var(--shadow);
+    }
+    .avatar {
+      width: 145px; height: 145px; margin: 0 auto 18px; border-radius: 50%;
+      display: grid; place-items: center; background: var(--lavender-soft);
+      color: var(--lavender-dark); font-size: 3rem; font-weight: 800;
+      border: 7px solid #faf7ff;
+    }
+    .profile-card h2 { font-size: 1.25rem; }
+    .profile-card p { margin: 6px 0 0; font-size: .92rem; }
+    section { padding: 72px 0; }
+    section:nth-of-type(even) { background: white; }
+    .section-heading { text-align: center; margin-bottom: 38px; }
+    .section-heading small { color: var(--lavender); text-transform: uppercase; letter-spacing: 2px; font-weight: 800; }
+    .section-heading h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin-top: 5px; }
+    .section-heading p { color: var(--muted); margin-top: 8px; }
+    .about-box {
+      max-width: 850px; margin: auto; padding: 30px;
+      background: var(--lavender-pale); border: 1px solid var(--line);
+      border-radius: 20px; color: var(--muted);
+    }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      background: white; border: 1px solid var(--line); border-radius: 18px;
+      padding: 24px; box-shadow: 0 5px 20px rgba(72,53,112,.04);
+    }
+    .card h3 { margin-bottom: 8px; color: var(--lavender-dark); }
+    .card p { color: var(--muted); font-size: .95rem; }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .skill {
+      padding: 10px 16px; border-radius: 30px; background: var(--lavender-soft);
+      color: var(--lavender-dark); font-weight: 700; font-size: .92rem;
+    }
+    .tag-note { font-size: .85rem; color: var(--muted); margin-top: 16px; text-align: center; }
+    .project-card { display: flex; flex-direction: column; min-height: 190px; }
+    .project-card .placeholder { color: var(--muted); font-size: .9rem; margin-top: 6px; }
+    .project-card a { color: var(--lavender-dark); font-weight: 700; margin-top: auto; padding-top: 18px; }
+    .timeline { max-width: 800px; margin: auto; display: grid; gap: 18px; }
+    .timeline .card { border-left: 5px solid #c8b8ec; }
+    .contact-box { text-align: center; max-width: 720px; margin: auto; }
+    .contact-box p { color: var(--muted); margin: 12px 0 24px; }
+    footer { padding: 25px 0; text-align: center; color: var(--muted); font-size: .9rem; }
+    @media (max-width: 760px) {
+      nav { align-items: flex-start; flex-direction: column; padding: 15px 0; }
+      .nav-links { gap: 12px 17px; }
+      .hero { padding: 65px 0 55px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .profile-card { max-width: 360px; }
+      .grid { grid-template-columns: 1fr; }
+      section { padding: 58px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container">
+      <a class="logo" href="#home">Ziyana.</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Internships</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">MSc Computer Science Student</span>
+          <h1>Hello, I'm <span>Ziyana</span></h1>
+          <p>
+            I am a Computer Science postgraduate student building my skills in
+            Python, SQL, Excel and Machine Learning. I enjoy learning how
+            technology can solve real-world problems and creating useful digital experiences.
+          </p>
+          <div class="actions">
+            <a class="btn" href="#projects">Explore My Work</a>
+            <a class="btn secondary" href="#contact">Contact Me</a>
+          </div>
+        </div>
+        <aside class="profile-card">
+          <div class="avatar" aria-label="Ziyana initials">Z</div>
+          <h2>Ziyana</h2>
+          <p>Computer Science • Python • AI &amp; Machine Learning</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-heading">
+          <small>Get to know me</small>
+          <h2>About Me</h2>
+        </div>
+        <div class="about-box">
+          I am pursuing an MSc in Computer Science after completing a BSc in
+          Computer Science. I have learning experience in Python, SQL, Excel
+          and core Machine Learning algorithms. I have also completed internship
+          experiences in Python development and UI/UX design. I am interested
+          in starting my career in technology and continuing to develop my
+          technical and problem-solving skills.
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <div class="section-heading">
+          <small>Academic background</small>
+          <h2>Education</h2>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <h3>MSc Computer Science</h3>
+            <p>Currently pursuing</p>
+            <p class="placeholder">Add your college name and expected graduation year.</p>
+          </article>
+          <article class="card">
+            <h3>BSc Computer Science</h3>
+            <p>Completed</p>
+            <p class="placeholder">Add your college name and graduation year.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-heading">
+          <small>What I work with</small>
+          <h2>Technical Skills</h2>
+          <p>Skills and topics I have studied or practised.</p>
+        </div>
+        <div class="skill-list">
+          <span class="skill">Python</span>
+          <span class="skill">SQL</span>
+          <span class="skill">Excel</span>
+          <span class="skill">Machine Learning</span>
+          <span class="skill">Linear Regression</span>
+          <span class="skill">Logistic Regression</span>
+          <span class="skill">Decision Tree</span>
+          <span class="skill">Random Forest</span>
+          <span class="skill">K-Nearest Neighbors (KNN)</span>
+          <span class="skill">Support Vector Machine (SVM)</span>
+          <span class="skill">UI/UX Design</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <small>Things I've built</small>
+          <h2>Projects</h2>
+          <p>Add your real projects and GitHub links here.</p>
+        </div>
+        <div class="grid">
+          <article class="card project-card">
+            <h3>Project 1 — Add Your Project Name</h3>
+            <p>Write 2–3 lines explaining the problem, tools used and what you developed.</p>
+            <span class="placeholder">Technologies: Add your tools here.</span>
+            <a href="https://github.com/" target="_blank" rel="noopener">Add project link ↗</a>
+          </article>
+          <article class="card project-card">
+            <h3>Project 2 — Add Your Project Name</h3>
+            <p>Describe what your project does and what you learned while building it.</p>
+            <span class="placeholder">Technologies: Add your tools here.</span>
+            <a href="https://github.com/" target="_blank" rel="noopener">Add project link ↗</a>
+          </article>
+          <article class="card project-card">
+            <h3>Project 3 — Add Your Project Name</h3>
+            <p>Add another academic, personal or internship project when you are ready.</p>
+            <span class="placeholder">Technologies: Add your tools here.</span>
+            <a href="https://github.com/" target="_blank" rel="noopener">Add project link ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-heading">
+          <small>Learning through experience</small>
+          <h2>Internships</h2>
+        </div>
+        <div class="timeline">
+          <article class="card">
+            <h3>Python Development Intern</h3>
+            <p>RTech Solutions</p>
+            <p class="placeholder">Add your internship dates and a short description of the work you completed.</p>
+          </article>
+          <article class="card">
+            <h3>UI/UX Design Intern</h3>
+            <p>The Mind IT</p>
+            <p class="placeholder">Add your internship dates, tools used and design tasks you completed.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="certifications">
+      <div class="container">
+        <div class="section-heading">
+          <small>Courses and achievements</small>
+          <h2>Certifications</h2>
+          <p>Add only certificates you have actually earned.</p>
+        </div>
+        <div class="about-box">
+          Add your certificate name, issuing organisation, completion date and certificate link here.
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container contact-box">
+        <div class="section-heading">
+          <small>Let's connect</small>
+          <h2>Contact Me</h2>
+        </div>
+        <p>
+          I am open to connecting about learning opportunities and entry-level
+          roles in technology. Add your professional contact details below.
+        </p>
+        <!-- Replace the placeholder links with your own details before publishing. -->
+        <div class="actions" style="justify-content:center">
+          <a class="btn" href="mailto:YOUR_EMAIL@example.com">Email Me</a>
+          <a class="btn secondary" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn secondary" href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <p class="tag-note">Remember to replace the sample email and profile links with your own.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Ziyana. Made with care.</div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
 
